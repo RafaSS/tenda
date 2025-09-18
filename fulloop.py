@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
 import time
 import os
 import http.client
-
+import csv
 # ===== Configurações =====
 ips = ["100.64.5.223"]
 
@@ -14,6 +14,8 @@ credentials = [
     ("tendaxpon", "XPON#TDWLD"),
     ("Infornet", "1Nf@rn3t2900"),
 ]
+
+arquivo = "temp.csv"  # coloque o nome do seu CSV aqui
 
 out_dir = "results"
 headless = False
@@ -28,6 +30,21 @@ file_0_3 = r"C:\temp\arquivo3.tar"
 
 os.makedirs(out_dir, exist_ok=True)
 
+def csv_para_tuple(caminho_csv, coluna=0):
+    """
+    Converte uma coluna de um arquivo CSV em tuple.
+
+    :param caminho_csv: Caminho do arquivo CSV
+    :param coluna: Índice da coluna desejada (padrão = 0)
+    :return: tuple com os valores da coluna
+    """
+    valores = []
+    with open(caminho_csv, newline='', encoding='utf-8') as csvfile:
+        leitor = csv.reader(csvfile)
+        for linha in leitor:
+            if len(linha) > coluna:  # garante que a coluna existe
+                valores.append(linha[coluna].strip())
+    return valores
 
 def save_file(path, content):
     with open(path, "w", encoding="utf-8", errors="replace") as f:
